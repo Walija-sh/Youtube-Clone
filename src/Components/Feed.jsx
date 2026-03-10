@@ -23,29 +23,31 @@ const Feed = () => {
     const fetchVideos = async () => {
       try {
         let data
-        if (selectedCategory === 'All') {
-          data = await fetchFromApi(
-            `search?part=snippet,id&maxResults=50&regionCode=PK`
-          )
-        } else if (selectedCategory === 'New to You') {
-          data = await fetchFromApi(
-            `search?part=snippet,id&maxResults=50&order=date`
-          )
-        } else if (selectedCategory === 'Trending') {
-          data = await fetchFromApi(
-            `search?part=snippet,id&chart=mostPopular&maxResults=50`
-          )
-        } else {
-          data = await fetchFromApi(
-            `search?q=${selectedCategory}&part=snippet,id&maxResults=50`
-          )
-        }
-
+      if (selectedCategory === "Trending") {
+  data = await fetchFromApi(
+    `search?part=snippet&q=mostPopular&type=video&regionCode=PK&maxResults=50`
+  )
+} else if (selectedCategory === "New to You") {
+  data = await fetchFromApi(
+    `search?part=snippet&q=latest&type=video&order=date&maxResults=50`
+  )
+} else if (selectedCategory === "All") {
+  data = await fetchFromApi(
+    `search?part=snippet&type=video&maxResults=50&q=popular`
+  )
+} else {
+  data = await fetchFromApi(
+    `search?part=snippet&type=video&q=${selectedCategory}&maxResults=50`
+  )
+}
         if (data.error) {
           throw new Error() // Throw an error to trigger the catch block
         }
+        
 
         setVideos(data.items)
+       
+        
       } catch {
         setError(true) // Set error state if fetching fails
       }
